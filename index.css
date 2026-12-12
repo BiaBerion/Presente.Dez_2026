@@ -210,8 +210,8 @@
 @media (max-width: 576px) {
 
     .botao-coracao-container {
-        bottom: 20px;
-        right: 20px;
+        bottom: 80px;
+        right: 60px;
         left: auto;
         position: fixed;
         z-index: 1000;
@@ -225,7 +225,7 @@
     }
 
     .botao-coracao-container p {
-        font-size: 11px;
+        font-size: 15px;
         margin-top: 5px;
     }
 
