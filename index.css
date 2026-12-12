@@ -202,3 +202,31 @@
         opacity: 0;
     }
 }
+
+/* ========================================
+   BOTÃO DE CORAÇÃO NO CELULAR
+======================================== */
+
+@media (max-width: 576px) {
+
+    .botao-coracao-container {
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+        position: fixed;
+        z-index: 1000;
+    }
+
+    .botao-coracao {
+        width: 55px;
+        height: 55px;
+        font-size: 1.6rem;
+        border-width: 2px;
+    }
+
+    .botao-coracao-container p {
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+}
