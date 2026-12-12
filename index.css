@@ -1,0 +1,204 @@
+/* Área dos botões */
+.area-botoes {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    margin-top: 10px;
+}
+
+/* Estilo geral */
+.botao {
+    position: absolute;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#btnSim {
+    background-color: #e8a1c4;
+    left: 25%;
+    top: 50%;
+}
+
+#btnNao {
+    background-color: #999;
+    left: 75%;
+    top: 50%;
+}
+
+.modal-fofo {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.conteudo-modal {
+    background-color: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 90%;
+}
+
+.conteudo-modal h2 {
+    color: #d66b9c;
+}
+
+.link-fofo {
+    display: inline-block;
+    background-color: #e8a1c4;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.link-fofo:hover {
+    background-color: #d66b9c;
+}
+
+.botao-fechar {
+    background-color: #d4ebf8;
+    color: #555;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 15px;
+}
+.botao {
+    position: absolute;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#btnSim {
+    background-color: #e8a1c4;
+    left: 40%;
+    top: 65%;
+    transform: translate(-50%, -50%);
+}
+
+#btnNao {
+    background-color: #999;
+    left: 70%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.modal-fofo {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.conteudo-modal {
+    background-color: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 90%;
+}
+
+.conteudo-modal h2 {
+    color: #d66b9c;
+}
+
+.link-fofo {
+    display: inline-block;
+    background-color: #e8a1c4;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.link-fofo:hover {
+    background-color: #d66b9c;
+}
+
+.botao-fechar {
+    background-color: #d4ebf8;
+    color: #555;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 15px;
+}
+
+/* ========================================
+   BOTÃO DE CORAÇÃO
+======================================== */
+
+.botao-coracao-container {
+    position: fixed;
+    bottom: 60px;
+    right: 100px;
+    text-align: center;
+    margin: 0;
+    z-index: 1000;
+}
+
+.botao-coracao {
+    background-color: #fce4ef;
+    border: 3px solid #e8a1c4;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    font-size: 2.8rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(214, 107, 156, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.botao-coracao:hover {
+    transform: scale(1.15);
+}
+
+.botao-coracao:active {
+    transform: scale(0.9);
+}
+
+.botao-coracao-container p {
+    color: #d66b9c;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* ========================================
+   ANIMAÇÃO DOS CORAÇÕES
+======================================== */
+
+@keyframes quedaCoracao {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}

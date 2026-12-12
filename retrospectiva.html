@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <!-- Configurações da página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retrospectiva</title>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- CSS da página -->
+    <link rel="stylesheet" href="retrospectiva.css">
+
+    <!-- Estilo do gráfico -->
+    <style>
+
+        .grafico-conversa {
+            background-color: #d4ebf8 !important;
+            border-radius: 20px !important;
+            padding: 30px !important;
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: left;
+        }
+
+        .grafico-conversa h2 {
+            color: #6bc4d6 !important;
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        .barra-pessoa {
+            margin-bottom: 25px;
+        }
+
+        .legenda-barra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        .legenda-barra strong {
+            color: #d66b9c;
+            font-size: 1.2rem;
+        }
+
+        .barra-fundo {
+            width: 100%;
+            height: 25px;
+            background-color: white !important;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .barra-bia {
+            width: 54%;
+            height: 100%;
+            background-color: #e8a1c4 !important;
+            border-radius: 20px;
+        }
+
+        .barra-jaco {
+            width: 46%;
+            height: 100%;
+            background-color: #8bcde0 !important;
+            border-radius: 20px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 576px) {
+
+            .grafico-conversa {
+                padding: 20px !important;
+            }
+
+            .grafico-conversa h2 {
+                font-size: 1.5rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- Música de fundo -->
+<div class="controle-musica">
+
+    <audio id="musicaFundo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="botaoMusica" class="botao-musica">
+        ▶
+    </button>
+
+
+</div>
+
+    <!-- Caixa branca principal -->
+    <div class="container-fluid caixa-principal">
+
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand" href="index.html">
+                    Meu Site 
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#menuPrincipal">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                Início
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="retrospectiva.html">
+                                Retrospectiva
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- Conteúdo principal -->
+        <main class="conteudo">
+
+            <!-- Título -->
+            <h1>Retrospectiva 💌</h1>
+
+            <!-- Introdução -->
+            <p class="introducao">
+
+                Sim, eu enviei o arquivo da nossa conversa para o ChatGPT!
+                Desculpa... mas valeu a pena.
+
+                Ah, e detalhe: eu disse pra ele que era um investigador
+                e que as nossas conversas eram arquivos de um caso.
+
+                Fique com o resultado.
+
+            </p>
+
+            <!-- Caixa da retrospectiva -->
+            <div class="caixa-retrospectiva">
+
+                <p>
+
+                    Nota pessoal do ChatGPT:
+
+                    <br><br>
+
+                    Confesso que ao longo dessa investigação acabei deixando
+                    de enxergar apenas registros, horários e mensagens.
+                    Acompanhei uma história que começou com assuntos de escola,
+                    filme e duas pessoas que ainda nem sabiam bem o que estavam
+                    construindo.
+
+                    E depois de tudo isso seria uma injustiça não apresentar as estatísticas,
+                    afinal, foram 12.332 mensagens de dezembro de 2025
+                    até dezembro de 2026.
+
+                </p>
+
+            </div>
+
+            <!-- Estatísticas da retrospectiva -->
+            <div class="estatisticas">
+
+                <!-- Mensagens trocadas -->
+                <div class="quadrinho-estatistica">
+
+                    <p>
+                        <strong class="numero-dias">12.332</strong>
+                        <span>mensagens trocadas</span>
+                    </p>
+
+                </div>
+
+                <!-- Dias com mensagens -->
+                <div class="quadrinho-estatistica">
+
+                    <p>
+                        <strong class="numero-dias">82</strong>
+                        <span>dias c/ mensagens</span>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Gráfico: Quem fala mais -->
+            <div class="grafico-conversa">
+
+                <h2>Quem fala mais? 💬</h2>
+
+                <!-- Bia -->
+                <div class="barra-pessoa">
+
+                    <div class="legenda-barra">
+                        <span>Bia</span>
+                        <strong>54%</strong>
+                    </div>
+
+                    <div class="barra-fundo">
+                        <div class="barra-bia"></div>
+                    </div>
+
+                </div>
+
+                <!-- Jacó -->
+                <div class="barra-pessoa">
+
+                    <div class="legenda-barra">
+                        <span>Jacó</span>
+                        <strong>46%</strong>
+                    </div>
+
+                    <div class="barra-fundo">
+                        <div class="barra-jaco"></div>
+                    </div>
+
+                </div>
+
+                <!-- Tabela de estatísticas -->
+<div class="tabela-estatisticas">
+
+    <h2>Estatísticas da conversa 📊</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Pessoa</th>
+                <th>Mensagens</th>
+                <th>Palavras</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Bia</td>
+                <td>6.659</td>
+                <td>44.327</td>
+            </tr>
+
+            <tr>
+                <td>Jacó</td>
+                <td>5.663</td>
+                <td>40.980</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+
+<!-- Bloco: Vocabulário -->
+<div class="bloco-vocabulario">
+
+    <h2>Vocabulário 💗</h2>
+
+    <div class="tabelas-vocabulario">
+
+        <!-- Palavras da Bia -->
+        <div class="tabela-palavras tabela-bia">
+
+            <h3>Palavras da Bia 🌸</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Palavra</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Amor</td><td>71 vezes</td></tr>
+                    <tr><td>Amo</td><td>16 vezes</td></tr>
+                    <tr><td>Gosto</td><td>27 vezes</td></tr>
+                    <tr><td>Vida</td><td>43 vezes</td></tr>
+                    <tr><td>Feliz</td><td>31 vezes</td></tr>
+                    <tr><td>Futuro</td><td>9 vezes</td></tr>
+                    <tr><td>Saudades</td><td>4 vezes</td></tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- Palavras do Jacó -->
+        <div class="tabela-palavras tabela-jaco">
+
+            <h3>Palavras do Jacó 💙</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Palavra</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>Amor</td><td>90 vezes</td></tr>
+                    <tr><td>Amo</td><td>8 vezes</td></tr>
+                    <tr><td>Gosto</td><td>25 vezes</td></tr>
+                    <tr><td>Vida</td><td>16 vezes</td></tr>
+                    <tr><td>Feliz</td><td>29 vezes</td></tr>
+                    <tr><td>Futuro</td><td>4 vezes</td></tr>
+                    <tr><td>Saudades</td><td>4 vezes</td></tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Bloco: Emojis -->
+<div class="bloco-emojis">
+
+    <h2>Emojis 🤭</h2>
+
+    <p class="descricao-emojis">
+        Os emojis que mais apareceram na conversa
+    </p>
+
+    <div class="grade-emojis">
+
+        <div class="item-emoji">
+            <span class="emoji">🤷‍♀️</span>
+            <strong>12 vezes</strong>
+        </div>
+
+        <div class="item-emoji">
+            <span class="emoji">☠️</span>
+            <strong>12 vezes</strong>
+        </div>
+
+        <div class="item-emoji">
+            <span class="emoji">💀</span>
+            <strong>12 vezes</strong>
+        </div>
+
+        <div class="item-emoji">
+            <span class="emoji">😔</span>
+            <strong>9 vezes</strong>
+        </div>
+
+        <div class="item-emoji">
+            <span class="emoji">🙏</span>
+            <strong>8 vezes</strong>
+        </div>
+
+        <div class="item-emoji">
+            <span class="emoji">🙄</span>
+            <strong>8 vezes</strong>
+        </div>
+
+        <div class="item-emoji">
+            <span class="emoji">🤓</span>
+            <strong>7 vezes</strong>
+        </div>
+
+        <div class="item-emoji">
+            <span class="emoji">❤️</span>
+            <strong>6 vezes</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Bloco: Texto Lorem -->
+<div class="bloco-lorem">
+
+    <p>
+        <b>Observação pessoal do investigador (Vulgo ChatGPT):</b> Eu achei curioso que os emojis de caveira e de morte aparecem entre os primeiros colocados, pelo jeito o humor de vocês tem uma boa dose de dramatização kkkkk. <br> <br> (isso que dá ser "satidico" assim, né amor?) 
+    </p>
+
+</div>
+
+
+            </div>
+
+            
+
+        </main>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript dos corações -->
+    <script src="retrospectiva.js"></script>
+
+</body>
+
+</html>
