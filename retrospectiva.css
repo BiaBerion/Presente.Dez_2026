@@ -1,6 +1,10 @@
 /* ========================================
-   FUNDO DA PÁGINA
+   CONFIGURAÇÕES GERAIS
 ======================================== */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     background-color: #f8cde0;
@@ -8,8 +12,12 @@ body {
     min-height: 100vh;
 }
 
+h2 {
+    color: #1078c8;
+}
+
 /* ========================================
-   CAIXA BRANCA PRINCIPAL
+   ESTRUTURA PRINCIPAL
 ======================================== */
 
 .caixa-principal {
@@ -19,34 +27,6 @@ body {
     min-height: 90vh;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
-
-/* ========================================
-   NAVBAR
-======================================== */
-
-.navbar {
-    background-color: #d4ebf8;
-    border-radius: 15px;
-    padding: 15px;
-}
-
-.navbar-brand {
-    color: #6bc4d6;
-    font-weight: bold;
-}
-
-.nav-link {
-    color: #ff6bae;
-    font-weight: 500;
-}
-
-.nav-link:hover {
-    color: #963e68;
-}
-
-/* ========================================
-   CONTEÚDO
-======================================== */
 
 .conteudo {
     text-align: center;
@@ -68,58 +48,117 @@ body {
 }
 
 /* ========================================
-   CAIXA DA RETROSPECTIVA
+   PADRÃO DOS BLOCOS PRINCIPAIS
 ======================================== */
 
-.caixa-retrospectiva {
-    background-color: #d4ebf8;
-    border-radius: 20px;
-    padding: 30px;
+.caixa-retrospectiva,
+.grafico-conversa,
+.tabela-estatisticas,
+.bloco-vocabulario,
+.bloco-emojis,
+.bloco-lorem,
+.bloco-risadas,
+.bloco-lorem-risadas {
+    width: 100%;
     max-width: 800px;
-    margin: 0 auto;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+/* Cores e alinhamentos próprios */
+
+.caixa-retrospectiva,
+.grafico-conversa,
+.tabela-estatisticas,
+.bloco-risadas {
+    background-color: #d4ebf8;
+}
+
+.caixa-retrospectiva {
     text-align: left;
     color: #555;
     line-height: 1.8;
 }
 
+.grafico-conversa {
+    text-align: left;
+}
+
+.tabela-estatisticas {
+    text-align: center;
+    overflow-x: auto;
+}
+
+.bloco-vocabulario {
+    background-color: #fce4ef;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(214, 107, 156, 0.12);
+}
+
+.bloco-emojis {
+    background-color: #d4ebf8;
+    text-align: center;
+}
+
+.bloco-lorem,
+.bloco-lorem-risadas {
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.bloco-risadas {
+    text-align: center;
+}
+
+.bloco-lorem-risadas {
+    text-align: left;
+    margin-top: 20px;
+}
+
+/* Textos dos blocos */
+
+.bloco-lorem p,
+.bloco-lorem-risadas p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 0;
+}
+
 /* ========================================
-   ESTATÍSTICAS
+   ESTATÍSTICAS EM QUADRINHOS
 ======================================== */
 
 .estatisticas {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    width: 100%;
     max-width: 800px;
     margin: 30px auto 0;
 }
-
-/* Quadrinhos */
 
 .quadrinho-estatistica {
     background-color: #fce4ef;
     border-radius: 20px;
     padding: 25px 15px;
     min-height: 160px;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     text-align: center;
     box-shadow: 0 4px 8px rgba(214, 107, 156, 0.12);
 }
-
-/* Ícone */
 
 .icone-mensagem {
     font-size: 2.5rem;
     color: #d66b9c;
     margin-bottom: 10px;
 }
-
-/* Textos */
 
 .quadrinho-estatistica p {
     margin: 0;
@@ -148,23 +187,13 @@ body {
    GRÁFICO DE CONVERSA
 ======================================== */
 
-.grafico-conversa {
-    background-color: #d4ebf8;
-    border-radius: 20px;
-    padding: 30px;
-    max-width: 800px;
-    margin: 30px auto;
-    text-align: left;
-}
-
-.grafico-conversa h2 {
-    color: #6bc4d6;
+.grafico-conversa h2,
+.tabela-estatisticas h2,
+.bloco-risadas h2 {
     text-align: center;
     font-size: 1.8rem;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
-
-/* Barras */
 
 .barra-pessoa {
     margin-bottom: 25px;
@@ -210,18 +239,6 @@ body {
    TABELA DE ESTATÍSTICAS
 ======================================== */
 
-.tabela-estatisticas {
-    margin-top: 40px;
-    overflow-x: auto;
-}
-
-.tabela-estatisticas h2 {
-    color: #6bc4d6;
-    text-align: center;
-    font-size: 1.8rem;
-    margin-bottom: 25px;
-}
-
 .tabela-estatisticas table {
     width: 100%;
     border-collapse: separate;
@@ -257,266 +274,9 @@ body {
     border-bottom: none;
 }
 
-
-
 /* ========================================
-   RESPONSIVIDADE - CELULAR
+   VOCABULÁRIO
 ======================================== */
-
-@media (max-width: 576px) {
-
-    body {
-        padding: 15px;
-    }
-
-    .caixa-principal {
-        padding: 20px;
-    }
-
-    .conteudo {
-        padding: 30px 10px;
-    }
-
-    .conteudo h1 {
-        font-size: 2rem;
-    }
-
-    .introducao {
-        font-size: 1rem;
-    }
-
-    .caixa-retrospectiva {
-        padding: 20px;
-    }
-
-    /* Estatísticas */
-
-    .estatisticas {
-        gap: 10px;
-    }
-
-    .quadrinho-estatistica {
-        padding: 20px 8px;
-    }
-
-    .quadrinho-estatistica strong {
-        font-size: 1.6rem;
-    }
-
-    .quadrinho-estatistica .numero-dias {
-        font-size: 2.8rem;
-    }
-
-    .quadrinho-estatistica span {
-        font-size: 0.85rem;
-    }
-
-    /* Gráfico */
-
-    .grafico-conversa {
-        padding: 20px;
-    }
-
-    .grafico-conversa h2 {
-        font-size: 1.5rem;
-    }
-
-    /* Tabela */
-
-    .tabela-estatisticas h2 {
-        font-size: 1.5rem;
-    }
-
-    .tabela-estatisticas th,
-    .tabela-estatisticas td {
-        padding: 10px 5px;
-        font-size: 0.9rem;
-    }
-
-    /* Botão */
-
-    .botao-coracao-container {
-        bottom: 20px;
-        right: 20px;
-    }
-
-    .botao-coracao {
-        width: 65px;
-        height: 65px;
-        font-size: 2rem;
-    }
-
-    .botao-coracao-container p {
-        font-size: 0.8rem;
-    }
-
-
-/* Botão de música */
-.controle-musica {
-    position: fixed;
-    bottom: 60px;
-    left: 30px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    z-index: 9999;
-}
-
-.botao-musica {
-    width: 60px;
-    height: 60px;
-    border: 3px solid white;
-    border-radius: 50%;
-    background: #d4ebf8;
-    color: #e889b5;
-    font-size: 24px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transition: 0.3s;
-}
-
-.botao-musica:hover {
-    transform: scale(1.1);
-    background: #f7b9d5;
-    color: white;
-}
-
-#textoMusica {
-    background: white;
-    color: #d982ad;
-    padding: 10px 15px;
-    border-radius: 20px;
-    font-size: 14px;
-}
-
-
-/* ========================================
-   BOTÃO DE MÚSICA
-======================================== */
-
-.controle-musica {
-    position: fixed;
-    bottom: 60px;
-    left: 30px;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    z-index: 9999;
-}
-
-.botao-musica {
-    width: 60px;
-    height: 60px;
-
-    border: 3px solid white;
-    border-radius: 50%;
-
-    background-color: #d4ebf8;
-    color: #e889b5;
-
-    font-size: 24px;
-    cursor: pointer;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transition: 0.3s;
-}
-
-.botao-musica:hover {
-    transform: scale(1.1);
-    background-color: #f7b9d5;
-    color: white;
-}
-
-#textoMusica {
-    background-color: white;
-    color: #d982ad;
-
-    padding: 10px 15px;
-    border-radius: 20px;
-
-    font-size: 14px;
-}
-
-
-}
-
-/* ========================================
-   BOTÃO DE MÚSICA
-======================================== */
-
-.controle-musica {
-    position: fixed;
-    bottom: 60px;
-    right: 125px;
-    left: auto;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    z-index: 99999;
-}
-
-.botao-musica {
-    width: 80px;
-    height: 80px;
-    border: 3px solid white;
-    border-radius: 50%;
-    background-color: #d4ebf8;
-    color: #d66b9c;
-    font-size: 30px;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(214, 107, 156, 0.2);
-    transition: 0.3s;
-}
-
-.botao-musica:hover {
-    transform: scale(1.1);
-    background-color: #f7b9d5;
-    color: white;
-}
-
-
-/* ========================================
-   BOTÃO DE MÚSICA NO CELULAR
-======================================== */
-
-@media (max-width: 576px) {
-
-.controle-musica {
-    bottom: 20px;
-    right: 20px;
-    left: auto;
-}
-
-    .botao-musica {
-        width: 50px;
-        height: 50px;
-        font-size: 20px;
-    }
-
-    #textoMusica {
-        font-size: 12px;
-        padding: 8px 10px;
-    }
-
-}
-
-
-/* ========================================
-   BLOCO DE VOCABULÁRIO
-======================================== */
-
-.bloco-vocabulario {
-    background-color: #fce4ef;
-    border-radius: 20px;
-    padding: 30px;
-    margin-top: 35px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(214, 107, 156, 0.12);
-}
 
 .bloco-vocabulario h2 {
     color: #d66b9c;
@@ -580,17 +340,226 @@ body {
 }
 
 /* ========================================
-   VOCABULÁRIO NO CELULAR
+   EMOJIS E CARTÕES
+======================================== */
+
+.bloco-emojis h2 {
+    color: #1078c8;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.descricao-emojis {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+.grade-emojis {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 20px;
+    width: 100%;
+}
+
+.item-emoji {
+    background-color: white;
+    border-radius: 16px;
+    padding: 20px 10px;
+    width: 220px;
+    flex: 0 1 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.item-emoji:hover {
+    transform: translateY(-5px);
+}
+
+.item-emoji .emoji {
+    font-size: 2.5rem;
+}
+
+.item-emoji strong {
+    color: #d66b9c;
+    font-size: 1rem;
+}
+
+.maior {
+    font-size: 20px;
+}
+
+/* ========================================
+   BLOCO QUEM RI MAIS
+======================================== */
+
+.bloco-risadas h2 {
+    font-size: 1.8rem;
+}
+
+.tabela-risadas {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.tabela-risadas th,
+.tabela-risadas td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #e8f3f8;
+    color: #555;
+}
+
+.tabela-risadas th {
+    background-color: #fce4ef;
+    color: #d66b9c;
+}
+
+.tabela-risadas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   BOTÃO DE CORAÇÃO
+======================================== */
+
+.botao-coracao-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+.botao-coracao {
+    width: 65px;
+    height: 65px;
+    font-size: 2rem;
+}
+
+.botao-coracao-container p {
+    font-size: 0.8rem;
+}
+
+/* ========================================
+   CONTROLE DE MÚSICA
+======================================== */
+
+.controle-musica {
+    position: fixed;
+    bottom: 60px;
+    right: 125px;
+    left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 99999;
+}
+
+.botao-musica {
+    width: 80px;
+    height: 80px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background-color: #d4ebf8;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(214, 107, 156, 0.2);
+    transition: 0.3s;
+}
+
+.botao-musica:hover {
+    transform: scale(1.1);
+    background-color: #f7b9d5;
+    color: white;
+}
+
+#textoMusica {
+    background-color: white;
+    color: #d982ad;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+/* ========================================
+   RESPONSIVIDADE - CELULAR
 ======================================== */
 
 @media (max-width: 576px) {
-
-    .bloco-vocabulario {
-        padding: 18px;
+    body {
+        padding: 15px;
     }
 
-    .bloco-vocabulario h2 {
+    .caixa-principal {
+        padding: 20px;
+    }
+
+    .conteudo {
+        padding: 30px 10px;
+    }
+
+    .conteudo h1 {
+        font-size: 2rem;
+    }
+
+    .introducao {
+        font-size: 1rem;
+    }
+
+    .caixa-retrospectiva,
+    .grafico-conversa,
+    .tabela-estatisticas,
+    .bloco-vocabulario,
+    .bloco-emojis,
+    .bloco-lorem,
+    .bloco-risadas,
+    .bloco-lorem-risadas {
+        padding: 20px;
+    }
+
+    .estatisticas {
+        gap: 10px;
+    }
+
+    .quadrinho-estatistica {
+        padding: 20px 8px;
+    }
+
+    .quadrinho-estatistica strong {
+        font-size: 1.6rem;
+    }
+
+    .quadrinho-estatistica .numero-dias {
+        font-size: 2.8rem;
+    }
+
+    .quadrinho-estatistica span {
+        font-size: 0.85rem;
+    }
+
+    .grafico-conversa h2,
+    .tabela-estatisticas h2,
+    .bloco-risadas h2,
+    .bloco-vocabulario h2,
+    .bloco-emojis h2 {
         font-size: 1.5rem;
+    }
+
+    .tabela-estatisticas th,
+    .tabela-estatisticas td {
+        padding: 10px 5px;
+        font-size: 0.9rem;
     }
 
     .tabelas-vocabulario {
@@ -612,87 +581,17 @@ body {
         font-size: 0.9rem;
     }
 
-}
-
-/* ========================================
-   BLOCO DE EMOJIS
-======================================== */
-
-.bloco-emojis {
-    background-color: #d4ebf8;
-    border-radius: 20px;
-    padding: 30px;
-    margin-top: 35px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(107, 196, 214, 0.15);
-}
-
-.bloco-emojis h2 {
-    color: #6bc4d6;
-    font-size: 1.8rem;
-    margin-bottom: 10px;
-}
-
-.descricao-emojis {
-    color: #666;
-    font-size: 1rem;
-    margin-bottom: 25px;
-}
-
-.grade-emojis {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.item-emoji {
-    background-color: white;
-    border-radius: 16px;
-    padding: 20px 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    transition: 0.3s;
-}
-
-.item-emoji:hover {
-    transform: translateY(-5px);
-}
-
-.item-emoji .emoji {
-    font-size: 2.5rem;
-}
-
-.item-emoji strong {
-    color: #d66b9c;
-    font-size: 1rem;
-}
-
-/* ========================================
-   EMOJIS NO CELULAR
-======================================== */
-
-@media (max-width: 576px) {
-
-    .bloco-emojis {
-        padding: 20px;
-    }
-
-    .bloco-emojis h2 {
-        font-size: 1.5rem;
-    }
-
     .descricao-emojis {
         font-size: 0.9rem;
     }
 
     .grade-emojis {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: 15px;
     }
 
     .item-emoji {
+        width: calc(50% - 8px);
+        flex: 0 1 calc(50% - 8px);
         padding: 15px 8px;
     }
 
@@ -700,41 +599,196 @@ body {
         font-size: 2rem;
     }
 
-}
-
-/* ========================================
-   BLOCO LOREM IPSUM
-======================================== */
-
-.bloco-lorem {
-    background-color: white;
-    border-radius: 20px;
-    padding: 30px;
-    margin-top: 35px;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.bloco-lorem p {
-    color: #666;
-    font-size: 1rem;
-    line-height: 1.8;
-    text-align: justify;
-    margin-bottom: 0;
-}
-
-/* Responsividade */
-@media (max-width: 576px) {
-
-    .bloco-lorem {
-        padding: 20px;
-    }
-
-    .bloco-lorem p {
+    .bloco-lorem p,
+    .bloco-lorem-risadas p {
         font-size: 0.9rem;
     }
 
+    .tabela-risadas th,
+    .tabela-risadas td {
+        padding: 10px 6px;
+        font-size: 0.85rem;
+    }
+
+    .botao-coracao-container {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .botao-coracao {
+        width: 65px;
+        height: 65px;
+        font-size: 2rem;
+    }
+
+    .botao-coracao-container p {
+        font-size: 0.8rem;
+    }
+
+    .controle-musica {
+        bottom: 20px;
+        right: 20px;
+        left: auto;
+    }
+
+    .botao-musica {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    #textoMusica {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
 }
 
+.dia-recorde {
+    background-color: #f8cde0 !important;
+    color: #d66b9c !important;
+}
+
+.preto {
+    color: black !important;
+}
+
+.bloco-azul {
+    background-color: #d4ebf8;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 20px auto 0;
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.blocos-coracoes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.bloco-coracao {
+    width: 180px;
+    aspect-ratio: 1 / 1;
+    flex: none;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.bloco-coracao.vermelho {
+    background-color: #feabab;
+}
+
+.bloco-coracao.verde {
+    background-color: #aff9c5;
+}
+
+.bloco-coracao .coracao {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.bloco-coracao p {
+    margin: 0;
+    font-size: 16px;
+}
+
+/* Organização no celular */
+@media (max-width: 600px) {
+    .blocos-coracoes {
+        flex-direction: column;
+    }
+}
+
+.imagem {
+    width: 400px;          /* Largura da imagem */
+    height: 300px;         /* Altura da imagem */
+    object-fit: cover;     /* Ajusta a imagem sem distorcer */
+    display: block;
+    margin: 0 auto;        /* Centraliza horizontalmente */
+    border-radius: 15px 15px 0 0;   /* Arredonda as pontas */
+}
+
+.bloco-branco {
+    width: 54.2%;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    border-radius: 0 0 15px 15px;
+    text-align: center;
+    margin: 0 auto;
+}
+
+/* NAVBAR IGUAL À PÁGINA CASAIS */
+.navbar-custom {
+    background-color: #B8D8EA;
+    min-height: 48px;
+    border-radius: 15px;
+    padding: 3px 0;
+}
+
+.navbar-custom .navbar-brand {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link {
+    color: white !important;
+    font-size: 15px;
+    padding: 8px 16px !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91;
+}
+
+.navbar-custom .navbar-toggler {
+    border: none;
+    box-shadow: none;
+}
+
+.navbar-custom .navbar-toggler:focus {
+    box-shadow: none;
+}
+
+@media (max-width: 991px) {
+    .navbar-custom .navbar-nav {
+        padding: 10px 0;
+    }
+
+    .navbar-custom .nav-link {
+        padding: 10px 0 !important;
+    }
+}
+/* HOVER DA NAVBAR */
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91 !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: white !important;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91 !important;
+}

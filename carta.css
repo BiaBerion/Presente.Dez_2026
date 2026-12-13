@@ -1,0 +1,364 @@
+
+/* FUNDO DA PÁGINA */
+body {
+    background-color: #f8cde0;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.pagina-carta {
+    background-color: white;
+    border-radius: 25px;
+    min-height: 90vh;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.pagina-carta h1 {
+    color: #963e68;
+}
+
+.pagina-carta > p {
+    color: #b56b8e;
+}
+
+/* FRASE ACIMA DO ENVELOPE */
+.frase-envelope {
+    color: #b56b8e;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-top: 35px;
+    margin-bottom: -110px;
+}
+
+/* ENVELOPE */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 150px auto 50px;
+    cursor: pointer;
+    perspective: 1000px;
+    isolation: isolate;
+}
+
+/* CORPO DO ENVELOPE */
+
+/* Estrutura do envelope */
+.corpo-envelope {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    z-index: auto;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Parte de trás do envelope */
+.corpo-envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        #f9c9dc,
+        #eda9c5
+    );
+    border: 2px solid #e9a0bd;
+    border-radius: 8px;
+    z-index: 0;
+}
+
+/* Parte frontal: o bolsinho que esconde a carta */
+.corpo-envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        #f5b8d0,
+        #e995b5
+    );
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+    border-radius: 6px;
+    z-index: 3;
+}
+
+/* ABA SUPERIOR */
+.aba {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #e994b5;
+    transform-origin: top;
+    transition: transform 0.7s ease;
+    z-index: 5;
+    filter: drop-shadow(0 3px 2px rgba(150, 62, 104, 0.08));
+}
+
+/* SELO DE CORAÇÃO */
+.selo {
+    position: absolute;
+    background: radial-gradient(
+        circle at 35% 30%,
+        #d978a0,
+        #b94e7c
+    );
+    color: #fff4f7;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    left: calc(50% - 21px);
+    top: 80px;
+    z-index: 6;
+    font-size: 23px;
+    border: 2px solid #f8dce7;
+    box-shadow: 0 3px 8px rgba(150, 62, 104, 0.25);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+/* CARTA */
+.carta {
+    position: absolute;
+    width: 260px;
+    height: 170px;
+    background-color: #fffaf4;
+    padding: 20px;
+    box-sizing: border-box;
+    left: 20px;
+    bottom: 10px;
+    border: 1px solid #f1d9df;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(150, 62, 104, 0.12);
+    font-family: 'Nunito', sans-serif;
+    transition:
+        transform 1s ease,
+        width 1s ease,
+        height 1s ease,
+        left 1s ease,
+        top 1s ease;
+    z-index: 2;
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    visibility: hidden;
+}
+
+/* TÍTULO DA CARTA */
+.carta h2 {
+    font-family: 'DM Serif Display', serif;
+    color: #a34f78;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* TEXTO DA CARTA */
+.carta p {
+    color: #765d5d;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* ASSINATURA */
+.carta .assinatura {
+    color: #b45f83;
+    font-style: italic;
+    text-align: right;
+    margin-top: 30px;
+}
+
+/* DETALHE DECORATIVO */
+.detalhe-carta {
+    color: #d995b2;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 3px;
+}
+
+/* PRIMEIRA ETAPA: ENVELOPE ABERTO */
+.envelope.aberto .aba {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.aberto .carta {
+    visibility: visible;
+    transform: translateY(-150px);
+    z-index: 2;
+}
+
+.envelope.aberto .selo {
+    opacity: 0;
+}
+
+/* SEGUNDA ETAPA: CARTA EXPANDIDA */
+.envelope.aberto .carta.expandida {
+    position: fixed;
+    width: 85vw;
+    height: 85vh;
+    max-width: 850px;
+    left: 50%;
+    top: 50%;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    padding: 50px;
+    border: 1px solid #f0d6df;
+    border-radius: 18px;
+    overflow-y: auto;
+    z-index: 10;
+    cursor: default;
+    background-color: #fffaf4;
+    box-shadow: 0 15px 45px rgba(150, 62, 104, 0.18);
+    visibility: visible;
+}
+
+/* TÍTULO NA CARTA GRANDE */
+.carta.expandida h2 {
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+/* TEXTO NA CARTA GRANDE */
+.carta.expandida p {
+    font-size: 17px;
+    line-height: 2;
+}
+
+/* BOTÃO DE FECHAR */
+.fechar-carta {
+    display: none;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: 1px solid #efcad9;
+    background-color: #f8e3eb;
+    color: #a34f78;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    transition: 0.3s ease;
+    z-index: 20;
+}
+
+.carta.expandida .fechar-carta {
+    display: block;
+}
+
+.fechar-carta:hover {
+    background-color: #eebbd0;
+    transform: scale(1.08);
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .pagina-carta {
+        padding: 30px 15px;
+    }
+
+    .envelope {
+        transform: scale(0.85);
+        transform-origin: top center;
+        margin-bottom: 0;
+    }
+
+    .envelope.aberto .carta.expandida {
+        width: 90vw;
+        height: 85vh;
+        padding: 35px 20px;
+    }
+
+    .carta.expandida h2 {
+        font-size: 28px;
+    }
+
+    .carta.expandida p {
+        font-size: 15px;
+    }
+}
+
+/* NAVBAR IGUAL À PÁGINA CASAIS */
+.navbar-custom {
+    background-color: #B8D8EA;
+    min-height: 48px;
+    border-radius: 15px;
+    padding: 3px 0;
+}
+
+.navbar-custom .navbar-brand {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link {
+    color: white !important;
+    font-size: 16px;
+    padding: 8px 16px !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91;
+}
+
+.navbar-custom .navbar-toggler {
+    border: none;
+    box-shadow: none;
+}
+
+.navbar-custom .navbar-toggler:focus {
+    box-shadow: none;
+}
+
+@media (max-width: 991px) {
+    .navbar-custom .navbar-nav {
+        padding: 10px 0;
+    }
+
+    .navbar-custom .nav-link {
+        padding: 10px 0 !important;
+    }
+}
+
+/* HOVER DA NAVBAR */
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91 !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: white !important;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91 !important;
+}
+

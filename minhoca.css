@@ -1,0 +1,158 @@
+
+/* Fundo rosa externo */
+body {
+    background-color: #f8cde0;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* Caixa branca principal */
+.caixa-principal {
+    background-color: white;
+    border-radius: 25px;
+    padding: 30px;
+    min-height: 90vh;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Conteúdo */
+.conteudo {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .caixa-principal {
+        padding: 15px;
+    }
+}
+
+/* Estilo geral dos botões */
+.botao {
+    position: static;
+    border: none;
+    border-radius: 30px;
+    padding: 30px 60px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Botão Sim */
+#btnSim {
+    background-color: #e8a1c4;
+}
+
+/* Botão Não */
+#btnNao {
+    background-color: #8bcde0;
+}
+
+/* Área dos botões */
+.area-botoes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .conteudo img {
+        width: 80%;
+        height: auto;
+    }
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 600px) {
+    .conteudo img {
+        width: 80%;
+        height: auto;
+    }
+}
+
+/* ========================================
+   ANIMAÇÃO DOS CORAÇÕES
+======================================== */
+
+@keyframes quedaCoracao {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* NAVBAR IGUAL À PÁGINA CASAIS */
+.navbar-custom {
+    background-color: #B8D8EA;
+    min-height: 48px;
+    border-radius: 15px;
+    padding: 3px 0;
+}
+
+.navbar-custom .navbar-brand {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link {
+    color: white !important;
+    font-size: 16px;
+    padding: 8px 16px !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91;
+}
+
+.navbar-custom .navbar-toggler {
+    border: none;
+    box-shadow: none;
+}
+
+.navbar-custom .navbar-toggler:focus {
+    box-shadow: none;
+}
+
+@media (max-width: 991px) {
+    .navbar-custom .navbar-nav {
+        padding: 10px 0;
+    }
+
+    .navbar-custom .nav-link {
+        padding: 10px 0 !important;
+    }
+}
+
+/* HOVER DA NAVBAR */
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91 !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link {
+    color: white !important;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .navbar-brand:hover {
+    color: #326B91 !important;
+}
+

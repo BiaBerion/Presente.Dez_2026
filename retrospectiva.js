@@ -1,22 +1,41 @@
 
-const musica = document.getElementById("musicaFundo");
-const botaoMusica = document.getElementById("botaoMusica");
-const textoMusica = document.getElementById("textoMusica");
+document.addEventListener("DOMContentLoaded", function () {
 
-botaoMusica.addEventListener("click", async function () {
-    if (musica.paused) {
-        try {
-            await musica.play();
+    const musica = document.getElementById("musicaFundo");
+    const botaoMusica = document.getElementById("botaoMusica");
 
-            botaoMusica.innerHTML = "❚❚";
-            textoMusica.innerHTML = "Pausar música 💗";
-        } catch (erro) {
-            textoMusica.innerHTML = musica;
-        }
-    } else {
-        musica.pause();
+    console.log("JavaScript carregado!");
+    console.log("Botão encontrado:", botaoMusica);
+    console.log("Áudio encontrado:", musica);
 
-        botaoMusica.innerHTML = "▶";
-        textoMusica.innerHTML = "Tocar nossa música 💗";
+    if (!musica || !botaoMusica) {
+        console.error("Não foi possível encontrar os elementos!");
+        return;
     }
+
+    botaoMusica.addEventListener("click", async function () {
+
+        console.log("Botão clicado!");
+
+        if (musica.paused) {
+
+            try {
+                await musica.play();
+                botaoMusica.textContent = "❚❚";
+                console.log("Música reproduzindo!");
+
+            } catch (erro) {
+                console.error("Erro ao tocar:", erro);
+            }
+
+        } else {
+
+            musica.pause();
+            botaoMusica.textContent = "▶";
+            console.log("Música pausada!");
+
+        }
+
+    });
+
 });

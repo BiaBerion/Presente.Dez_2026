@@ -30,26 +30,6 @@
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
 
-        /* Menu */
-        .navbar {
-            background-color: #d4ebf8;
-            border-radius: 15px;
-            padding: 15px;
-        }
-
-        .navbar-brand {
-            color: #6bc4d6;
-            font-weight: bold;
-        }
-
-        .nav-link {
-            color: #c75b8c;
-            font-weight: 500;
-        }
-
-        .nav-link:hover {
-            color: #963e68;
-        }
 
         /* Conteúdo */
         .conteudo {
@@ -94,7 +74,7 @@
         }
 
         .caixa-pergunta h3 {
-            color: #6bc4d6;
+            color: #000000;
             margin: 0;
         }
 
@@ -181,16 +161,39 @@
     <!-- Caixa branca principal -->
     <div class="container-fluid caixa-principal">
 
-        <!-- Menu de navegação -->
-        <nav class="navbar navbar-expand-lg">
+       
 
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid px-4">
+
+                <a class="navbar-brand" href="index.html"><b>Inicio</b></a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="casais.html">casais</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="carta.html">carta</a>
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="minhoca.html"><b>?</b></a>
+                        </li>
+                    </ul>
+                
+
+            </div>
+        </nav>
             <div class="container-fluid">
 
-                <!-- Logo -->
-                <a class="navbar-brand" href="#">
-                    Meu Site
-                </a>
-
+               
                 <!-- Menu para celular -->
                 <button class="navbar-toggler"
                         type="button"
@@ -204,32 +207,20 @@
 
                 </button>
 
-                <!-- Itens do menu -->
-                <div class="collapse navbar-collapse"
-                     id="menuPrincipal">
-
-                    <ul class="navbar-nav ms-auto" id="listaMenu">
-                    </ul>
-
-                </div>
-
-            </div>
-
-        </nav>
-
+               
         <!-- Conteúdo principal -->
         <main class="conteudo">
 
-            <h1>Oi meu amor! 💗</h1>
+            <h1>Oi meu amor!</h1>
 
             <p class="subtitulo">
-                Bem-vindo ao resumo do nosso primeiro mês
+                Eu fiz esse site pra você, explore, teste todos os botões e se divirta
             </p>
 
             <!-- Caixa azul pastel da pergunta -->
             <div class="caixa-pergunta">
 
-                <h3>Quer ver a retrospectiva?</h3>
+                <h3>Quer ver a nossa retrospectiva?</h3>
 
                 <p>
                     (Que eu fiz com todo carinho pra você)
@@ -249,11 +240,6 @@
                 </div>
 
             </div>
-
-            <!-- Botão Saiba Mais -->
-            <button class="btn btn-rosa">
-                Saiba Mais
-            </button>
 
         </main>
 
@@ -301,16 +287,15 @@
 
         <div class="conteudo-modal">
 
-            <h2>Sabia que você ia dizer SIM! 💗</h2>
+            <h2>Sabia que você ia dizer SIM!</h2>
 
-            <p>Tenho uma surpresa pra você!</p>
+            <p>_</p>
 
             <a href="retrospectiva.html"
                target="_blank"
                rel="noopener noreferrer"
                class="link-fofo">
-
-                Clique aqui 💌
+Clique aqui 💌
 
             </a>
 

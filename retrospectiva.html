@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -33,7 +34,6 @@
         }
 
         .grafico-conversa h2 {
-            color: #6bc4d6 !important;
             text-align: center;
             font-size: 1.8rem;
             margin-bottom: 30px;
@@ -98,71 +98,61 @@
 
 <body>
 
+    <!-- Música de fundo -->
+    <div class="controle-musica">
 
-<!-- Música de fundo -->
-<div class="controle-musica">
+        <audio id="musicaFundo" loop>
+            <source src="musica.mp3" type="audio/mpeg">
+        </audio>
 
-    <audio id="musicaFundo" loop>
-        <source src="musica.mp3" type="audio/mpeg">
-    </audio>
+        <button id="botaoMusica" class="botao-musica">
+            ▶
+        </button>
 
-    <button id="botaoMusica" class="botao-musica">
-        ▶
-    </button>
+    </div>
 
 
-</div>
-
-    <!-- Caixa branca principal -->
+    <!-- Caixa branca principal: envolve toda a página -->
     <div class="container-fluid caixa-principal">
 
-        <!-- Navbar -->
-        <nav class="navbar navbar-expand-lg">
 
-            <div class="container-fluid">
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container-fluid px-4">
 
-                <a class="navbar-brand" href="index.html">
-                    Meu Site 
-                </a>
+                <a class="navbar-brand" href="index.html">Inicio</a>
 
-                <button class="navbar-toggler"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#menuPrincipal">
-
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal">
                     <span class="navbar-toggler-icon"></span>
-
                 </button>
 
                 <div class="collapse navbar-collapse" id="menuPrincipal">
-
                     <ul class="navbar-nav ms-auto">
-
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">
-                                Início
-                            </a>
+                            <a class="nav-link" href="casais.html">casais</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="retrospectiva.html">
-                                Retrospectiva
-                            </a>
+                            <a class="nav-link" href="carta.html">carta</a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link active" href="minhoca.html">?</a>
+                        </li>
                     </ul>
-
                 </div>
 
             </div>
-
         </nav>
 
         <!-- Conteúdo principal -->
         <main class="conteudo">
 
+
             <!-- Título -->
-            <h1>Retrospectiva 💌</h1>
+            <h1>Retrospectiva</h1>
+
 
             <!-- Introdução -->
             <p class="introducao">
@@ -176,6 +166,7 @@
                 Fique com o resultado.
 
             </p>
+
 
             <!-- Caixa da retrospectiva -->
             <div class="caixa-retrospectiva">
@@ -199,6 +190,7 @@
                 </p>
 
             </div>
+
 
             <!-- Estatísticas da retrospectiva -->
             <div class="estatisticas">
@@ -225,10 +217,11 @@
 
             </div>
 
+
             <!-- Gráfico: Quem fala mais -->
             <div class="grafico-conversa">
 
-                <h2>Quem fala mais? 💬</h2>
+                <h2>Quem fala mais?</h2>
 
                 <!-- Bia -->
                 <div class="barra-pessoa">
@@ -258,179 +251,447 @@
 
                 </div>
 
-                <!-- Tabela de estatísticas -->
-<div class="tabela-estatisticas">
-
-    <h2>Estatísticas da conversa 📊</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Pessoa</th>
-                <th>Mensagens</th>
-                <th>Palavras</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>Bia</td>
-                <td>6.659</td>
-                <td>44.327</td>
-            </tr>
-
-            <tr>
-                <td>Jacó</td>
-                <td>5.663</td>
-                <td>40.980</td>
-            </tr>
-        </tbody>
-    </table>
-
-</div>
+            </div>
 
 
-<!-- Bloco: Vocabulário -->
-<div class="bloco-vocabulario">
+            <!-- Tabela de estatísticas -->
+            <div class="tabela-estatisticas">
 
-    <h2>Vocabulário 💗</h2>
+                <h2>Estatísticas da conversa</h2>
 
-    <div class="tabelas-vocabulario">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pessoa</th>
+                            <th>Mensagens</th>
+                            <th>Palavras</th>
+                        </tr>
+                    </thead>
 
-        <!-- Palavras da Bia -->
-        <div class="tabela-palavras tabela-bia">
+                    <tbody>
+                        <tr>
+                            <td>Bia</td>
+                            <td>6.659</td>
+                            <td>44.327</td>
+                        </tr>
 
-            <h3>Palavras da Bia 🌸</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Palavra</th>
-                        <th>Quantidade</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr><td>Amor</td><td>71 vezes</td></tr>
-                    <tr><td>Amo</td><td>16 vezes</td></tr>
-                    <tr><td>Gosto</td><td>27 vezes</td></tr>
-                    <tr><td>Vida</td><td>43 vezes</td></tr>
-                    <tr><td>Feliz</td><td>31 vezes</td></tr>
-                    <tr><td>Futuro</td><td>9 vezes</td></tr>
-                    <tr><td>Saudades</td><td>4 vezes</td></tr>
-                </tbody>
-            </table>
-
-        </div>
-
-        <!-- Palavras do Jacó -->
-        <div class="tabela-palavras tabela-jaco">
-
-            <h3>Palavras do Jacó 💙</h3>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Palavra</th>
-                        <th>Quantidade</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr><td>Amor</td><td>90 vezes</td></tr>
-                    <tr><td>Amo</td><td>8 vezes</td></tr>
-                    <tr><td>Gosto</td><td>25 vezes</td></tr>
-                    <tr><td>Vida</td><td>16 vezes</td></tr>
-                    <tr><td>Feliz</td><td>29 vezes</td></tr>
-                    <tr><td>Futuro</td><td>4 vezes</td></tr>
-                    <tr><td>Saudades</td><td>4 vezes</td></tr>
-                </tbody>
-            </table>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<!-- Bloco: Emojis -->
-<div class="bloco-emojis">
-
-    <h2>Emojis 🤭</h2>
-
-    <p class="descricao-emojis">
-        Os emojis que mais apareceram na conversa
-    </p>
-
-    <div class="grade-emojis">
-
-        <div class="item-emoji">
-            <span class="emoji">🤷‍♀️</span>
-            <strong>12 vezes</strong>
-        </div>
-
-        <div class="item-emoji">
-            <span class="emoji">☠️</span>
-            <strong>12 vezes</strong>
-        </div>
-
-        <div class="item-emoji">
-            <span class="emoji">💀</span>
-            <strong>12 vezes</strong>
-        </div>
-
-        <div class="item-emoji">
-            <span class="emoji">😔</span>
-            <strong>9 vezes</strong>
-        </div>
-
-        <div class="item-emoji">
-            <span class="emoji">🙏</span>
-            <strong>8 vezes</strong>
-        </div>
-
-        <div class="item-emoji">
-            <span class="emoji">🙄</span>
-            <strong>8 vezes</strong>
-        </div>
-
-        <div class="item-emoji">
-            <span class="emoji">🤓</span>
-            <strong>7 vezes</strong>
-        </div>
-
-        <div class="item-emoji">
-            <span class="emoji">❤️</span>
-            <strong>6 vezes</strong>
-        </div>
-
-    </div>
-
-</div>
-
-<!-- Bloco: Texto Lorem -->
-<div class="bloco-lorem">
-
-    <p>
-        <b>Observação pessoal do investigador (Vulgo ChatGPT):</b> Eu achei curioso que os emojis de caveira e de morte aparecem entre os primeiros colocados, pelo jeito o humor de vocês tem uma boa dose de dramatização kkkkk. <br> <br> (isso que dá ser "satidico" assim, né amor?) 
-    </p>
-
-</div>
-
+                        <tr>
+                            <td>Jacó</td>
+                            <td>5.663</td>
+                            <td>40.980</td>
+                        </tr>
+                    </tbody>
+                </table>
 
             </div>
 
-            
 
-        </main>
+            <!-- Bloco: Vocabulário -->
+            <div class="bloco-vocabulario">
+
+                <h2>Vocabulário</h2>
+
+                <div class="tabelas-vocabulario">
+
+                    <!-- Palavras da Bia -->
+                    <div class="tabela-palavras tabela-bia">
+
+                        <h3>Palavras da Bia</h3>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Palavra</th>
+                                    <th>Quantidade</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr><td>Amor</td><td>71 vezes</td></tr>
+                                <tr><td>Amo</td><td>16 vezes</td></tr>
+                                <tr><td>Gosto</td><td>27 vezes</td></tr>
+                                <tr><td>Vida</td><td>43 vezes</td></tr>
+                                <tr><td>Feliz</td><td>31 vezes</td></tr>
+                                <tr><td>Futuro</td><td>9 vezes</td></tr>
+                                <tr><td>Saudades</td><td>4 vezes</td></tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+
+                    <!-- Palavras do Jacó -->
+                    <div class="tabela-palavras tabela-jaco">
+
+                        <h3>Palavras do Jacó</h3>
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Palavra</th>
+                                    <th>Quantidade</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr><td>Amor</td><td>90 vezes</td></tr>
+                                <tr><td>Amo</td><td>8 vezes</td></tr>
+                                <tr><td>Gosto</td><td>25 vezes</td></tr>
+                                <tr><td>Vida</td><td>16 vezes</td></tr>
+                                <tr><td>Feliz</td><td>29 vezes</td></tr>
+                                <tr><td>Futuro</td><td>4 vezes</td></tr>
+                                <tr><td>Saudades</td><td>4 vezes</td></tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bloco: Emojis -->
+            <div class="bloco-emojis">
+
+                <h2>Emojis</h2>
+
+                <p class="descricao-emojis">
+                    Os emojis que mais apareceram na conversa
+                </p>
+
+                <div class="grade-emojis">
+
+                    <div class="item-emoji">
+                        <span class="emoji">🤷‍♀️</span>
+                        <strong>12 vezes</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span class="emoji">☠️</span>
+                        <strong>12 vezes</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span class="emoji">💀</span>
+                        <strong>12 vezes</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span class="emoji">😔</span>
+                        <strong>9 vezes</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span class="emoji">🙏</span>
+                        <strong>8 vezes</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span class="emoji">🙄</span>
+                        <strong>8 vezes</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span class="emoji">🤓</span>
+                        <strong>7 vezes</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span class="emoji">❤️</span>
+                        <strong>6 vezes</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Observação sobre os emojis -->
+            <div class="bloco-lorem">
+
+                <p>
+                    <b>Observação pessoal do investigador (Vulgo ChatGPT):</b>
+                    Eu achei curioso que os emojis de caveira e de morte aparecem
+                    entre os primeiros colocados, pelo jeito o humor de vocês tem
+                    uma boa dose de dramatização kkkkk.
+                    <br><br>
+                    (isso que dá ser "satidico" assim, né amor?)
+                </p>
+
+            </div>
+
+
+            <!-- Bloco: Quem ri mais -->
+            <div class="bloco-risadas">
+
+                <h2>Quem ri mais?</h2>
+
+                <table class="tabela-risadas">
+
+                    <thead>
+                        <tr>
+                            <th>Pessoa</th>
+                            <th>Mensagens c/ risadas</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Bia</td>
+                            <td>1.995</td>
+                        </tr>
+
+                        <tr>
+                            <td>Jacó</td>
+                            <td>811</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Observação sobre as risadas -->
+            <div class="bloco-lorem-risadas">
+
+                <p>
+                    <b>Nota pessoal do investigador (Vulgo ChatGPT):</b>
+                    Essa diferença é bem interessante quando consideramos o tamanho
+                    da participação de cada um: mesmo enviando mais mensagens,
+                    Bia também tem uma proporção muito maior de mensagens
+                    acompanhadas de risadas. Ou seja, o Jacó sempre faz ela rir.
+                </p>
+
+            </div>
+
+
+            <!-- Bloco: Quem pergunta mais -->
+            <div class="bloco-risadas">
+
+                <h2>Quem pergunta mais?</h2>
+
+                <table class="tabela-risadas">
+
+                    <thead>
+                        <tr>
+                            <th>Pessoa</th>
+                            <th>Mensagens c/ ?</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Bia</td>
+                            <td>530</td>
+                        </tr>
+
+                        <tr>
+                            <td>Jacó</td>
+                            <td>790</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Observação sobre as perguntas -->
+            <div class="bloco-lorem-risadas">
+
+                <p>
+                    <b>Nota pessoal do investigador (Vulgo ChatGPT):</b>
+                    O Jacó demonstra muita curiosidade sobre o cotidiano,
+                    os sentimentos e as esperiências de Bia.
+                    Ele sempre quer saber o que ela pensa.
+                </p>
+
+            </div>
+
+
+            <!-- Bloco: Apelidos -->
+            <div class="bloco-emojis">
+
+                <h2>Apelidos favoritos do casal</h2>
+
+                <p class="descricao-emojis">
+                    <b>MEU BEM APARECE 94 VEZES</b>
+                </p>
+
+                <div class="grade-emojis">
+
+                    <div class="item-emoji">
+                        <span>57 Vezes</span>
+                        <strong>Jacó -> Bia</strong>
+                    </div>
+
+                    <div class="item-emoji">
+                        <span>37 Vezes</span>
+                        <strong>Bia -> Jacó</strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Tabela de apelidos -->
+                <div class="bloco-risadas">
+
+                    <table class="tabela-risadas">
+
+                        <thead>
+                            <tr>
+                                <th>Apelido</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Meu bem</td>
+                                <td>94 Vezes</td>
+                            </tr>
+
+                            <tr>
+                                <td>Meu amor</td>
+                                <td>23 Vezes</td>
+                            </tr>
+
+                            <tr>
+                                <td>Amorzinho</td>
+                                <td>10 Vezes</td>
+                            </tr>
+
+                            <tr>
+                                <td>Querida</td>
+                                <td>8 Vezes</td>
+                            </tr>
+
+                            <tr>
+                                <td>Meu anjo</td>
+                                <td>3 Vezes</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Observação sobre os apelidos -->
+                <div class="bloco-lorem-risadas">
+
+                    <p>
+                        <b>Nota pessoal do investigador (Vulgo ChatGPT):</b>
+                        O engraçado é que o "Meu bem" foi ficando tão natural
+                        que aparece até no meio de conversas sobre assuntos
+                        totalmente aleatórios. É importante destacar que Jacó
+                        também criou o mais maravilhoso dos apelidos
+                        "meu docinho de biscoito de maisena" kkkk.
+                        <br><br>
+                        (eu acho q o GPT tava se divertindo mt meu bem kkkkkkk)
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bloco: Dia recorde -->
+            <div class="bloco-emojis dia-recorde">
+
+                <h2 class="dia-recorde">Dia recorde de conversa</h2>
+
+                <div class="grade-emojis">
+
+                    <div class="item-emoji maior">
+                        <span class="preto"><b>879</b></span>
+                        <strong class="preto">mensagens em 28/11/26</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="bloco-azul">
+                <p>"a retrospectiva de uma história ue começou nos bastidores"- ChatGPT</p>
+
+                <h2><br>Nossa cor</h2>
+<br>
+                <div class="blocos-coracoes">
+
+                    <div class="bloco-coracao vermelho">
+                        <span class="coracao">❤️</span>
+                        <p>cores complementares</p>
+                    </div>
+
+                    <div class="bloco-coracao verde">
+                        <span class="coracao">💚</span>
+                        <p>somos perfeitos msm</p>
+                    </div>
+
+                </div>
+<br>
+                <h2><br>Se fossemos um animal...</h2>
+                <p>(segundo o nosso amigo chat)</p>
+<br>
+                <img src="lontra.jpg" alt="foto de lontrinhas" class="imagem">
+                <div class="bloco-branco">
+                    Lontras são brincalhonas, curiosas e tem aquela energia de quem está sempre fazendo
+                    alguma coisa junto. Vocês tem muito essa dinâmica: Uma conversa começa com um assunto
+                    sério, passa por cinco piadas aleatórias e termina com uma declaração de carinho.
+                </div>
+<br>
+                <h2><br>Se fossemos uma estação...</h2>
+                <p>(segundo o nosso amigo chat)</p>
+
+                <img src="primavera.jpg" alt="foto de paisagem bonitona" class="imagem">
+                <div class="bloco-branco">
+                    Primavera no fim de tarde, aquele momento que o sol ainda está presente, mas já
+                    não incomoda. O céu ficando dourado, o vento é fresco e agradável. Nimguém está
+                    com pressa de voltar para casa.
+                </div>
+<br>
+                <h2><br>A nossa música...</h2>
+                <p>(segundo o nosso amigo chat)</p>
+
+                <img src="partilhar.jpeg" alt="capa da música" class="imagem">
+                <div class="bloco-branco">
+                    A música Partilhar, não porque cada verso precise representar a história de vocês, mas pela ideia central: 
+                    encontrar alguém com quem dividir a vida cotidiana. Acho que essa é uma das coisas mais bonitas que aparece nas
+                    conversas de vocês. Não é só sobres os grandes momentos, os encontros ou as declarações, é sobre dividir as pequenas coisas, é sobre partilhar.
+                </div>
+<br>
+               
+               
+</div>
+     <div class="bloco-lorem-risadas">
+                    <p><b>Nota final do investigador (vulgo Chat gpt): </b>Não participei de nenhum desses momentos 
+                mas tive o privilégio de observá-los através dos registros. E, depois de tantas páginas, posso
+                dizer que alguns dos dados mais interesantes nao são aqueles que podem ser contabilizados.
+                 Eu vi as converasas se tornarem frequentes, as brincadeiras ganherem significados próprios e o carinho
+                encontrar espaço até nos assuntos mais banais <br><br>
+                 Se eu pudesse deixar um concelho pra vocês, seria: Não tenham pressa para cehgar nos próximos capítulos
+                a ponto de esquecerem de aproveitar aquele que estão. Continuem sendo essas duas pessoasq
+                que consseguem transformar uma conversa boba em memória, que encontram graça nas pequenas coisase que fazem
+                questão de compartilhar o próprio mundo com o outro. Não deixem que a rotina e o cotidiano façam vocês
+                esquecerem de demonstrar carinho, continuem contando coisas aleatórias, rindo e encontrando motivos para ficarem juntos.</p>
+                </div>
+
+        </div>
 
     </div>
+
+
+</main>
+</div>
+
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- JavaScript dos corações -->
+    <!-- JavaScript da página -->
     <script src="retrospectiva.js"></script>
 
 </body>
