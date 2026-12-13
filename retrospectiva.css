@@ -792,3 +792,168 @@ h2 {
 .navbar-custom .navbar-brand:hover {
     color: #326B91 !important;
 }
+
+
+/* ========================================
+   AJUSTES DE RESPONSIVIDADE - CELULAR
+======================================== */
+
+@media (max-width: 576px) {
+
+    /* Estrutura geral */
+    body {
+        padding: 10px;
+        overflow-x: hidden;
+    }
+
+    .caixa-principal {
+        padding: 12px;
+        border-radius: 18px;
+    }
+
+    .conteudo {
+        padding: 25px 5px;
+    }
+
+    .conteudo h1 {
+        font-size: 1.8rem;
+    }
+
+    .introducao {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* Blocos de conteúdo */
+    .caixa-retrospectiva,
+    .grafico-conversa,
+    .tabela-estatisticas,
+    .bloco-vocabulario,
+    .bloco-emojis,
+    .bloco-lorem,
+    .bloco-risadas,
+    .bloco-lorem-risadas,
+    .bloco-azul {
+        padding: 15px;
+        max-width: 100%;
+    }
+
+    /* Estatísticas */
+    .estatisticas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .quadrinho-estatistica {
+        min-width: 0;
+        padding: 15px 5px;
+        min-height: 130px;
+    }
+
+    .quadrinho-estatistica .numero-dias {
+        font-size: 2rem;
+    }
+
+    .quadrinho-estatistica span {
+        font-size: 0.8rem;
+    }
+
+    /* Tabelas */
+    .tabela-estatisticas table,
+    .tabela-palavras table,
+    .tabela-risadas {
+        font-size: 0.8rem;
+    }
+
+    .tabela-estatisticas th,
+    .tabela-estatisticas td,
+    .tabela-palavras th,
+    .tabela-palavras td,
+    .tabela-risadas th,
+    .tabela-risadas td {
+        padding: 8px 5px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Vocabulário */
+    .tabelas-vocabulario {
+        flex-direction: column;
+    }
+
+    .tabela-palavras {
+        width: 100%;
+    }
+
+    /* Cartões de emojis */
+    .item-emoji {
+        width: calc(50% - 8px);
+        flex: 0 1 calc(50% - 8px);
+        min-width: 0;
+    }
+
+    /* Cartões de coração */
+    .blocos-coracoes {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .bloco-coracao {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    /* Imagens */
+    .imagem {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    /* Textos abaixo das imagens */
+    .bloco-branco {
+        width: 100%;
+        max-width: 400px;
+        padding: 15px;
+        font-size: 0.9rem;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+    }
+
+    /* Títulos dos blocos */
+    .bloco-azul h2 {
+        font-size: 1.4rem;
+    }
+
+    /* Gráfico */
+    .grafico-conversa {
+        padding: 15px !important;
+    }
+
+    .grafico-conversa h2 {
+        font-size: 1.4rem;
+    }
+
+    .legenda-barra {
+        font-size: 0.95rem;
+    }
+
+    /* Controle de música */
+    .controle-musica {
+        right: 12px;
+        bottom: 12px;
+        left: auto;
+    }
+
+    .botao-musica {
+        width: 48px;
+        height: 48px;
+        font-size: 19px;
+        border-width: 2px;
+    }
+
+    #textoMusica {
+        display: none;
+    }
+}

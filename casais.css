@@ -132,95 +132,108 @@ body {
 /* Ajuste para celular */
 @media (max-width: 600px) {
     .galeria {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 }
 /* ========================================
    AJUSTES PARA CELULAR
 ======================================== */
 
+
+/* ========================================
+   RESPONSIVIDADE - CELULAR
+======================================== */
+
 @media (max-width: 600px) {
+
+    /* Estrutura geral */
     body {
         padding: 10px;
+        overflow-x: hidden;
     }
 
     .caixa-principal {
-        padding: 15px;
+        padding: 12px;
+        border-radius: 18px;
     }
 
-    .conteudo img {
-        width: 80%;
-        height: auto;
+    .conteudo {
+        padding: 25px 5px;
+    }
+
+    .conteudo h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Botões */
+    .area-botoes {
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .botao {
+        padding: 16px 30px;
+        font-size: 1rem;
+        max-width: 100%;
     }
 
     .galeria {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 40px auto;
+    align-items: start;
+}
 
-    .item-galeria {
-        flex: 0 0 calc(50% - 8px);
-    }
+.item-galeria {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
 
     .imagem {
-        height: 150px;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
     }
-}
 
-/* Botão X */
-.fechar-carta {
-    display: none;
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    width: 35px;
-    height: 35px;
-    border: none;
-    border-radius: 50%;
-    background-color: #f5d5e2;
-    color: #963e68;
-    font-size: 22px;
-    cursor: pointer;
-    z-index: 20;
-}
+    .bloco-branco {
+        width: 100%;
+        padding: 10px 7px;
+        font-size: 0.85rem;
+        overflow-wrap: break-word;
+    }
 
-/* Mostrar X quando a carta estiver grande */
-.carta.expandida .fechar-carta {
-    display: block;
-}
-
-/* Carta expandida */
-.envelope.aberto .carta.expandida {
-    position: fixed;
-    width: 85vw;
-    height: 85vh;
-    max-width: 850px;
-    left: 50%;
-    top: 50%;
-    bottom: auto;
-    transform: translate(-50%, -50%);
-    padding: 50px;
-    border-radius: 15px;
-    overflow-y: auto;
-    z-index: 10;
-    cursor: default;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-}
-
-.carta.expandida h2 {
-    font-size: 28px;
-}
-
-.carta.expandida p {
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-@media (max-width: 600px) {
+    /* Carta expandida */
     .envelope.aberto .carta.expandida {
-        width: 90vw;
+        width: 92vw;
         height: 85vh;
-        padding: 35px 20px;
+        max-width: none;
+        padding: 40px 18px 20px;
+        overflow-y: auto;
+        box-sizing: border-box;
     }
+
+    .carta.expandida h2 {
+        font-size: 1.35rem;
+    }
+
+    .carta.expandida p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .fechar-carta {
+        top: 8px;
+        right: 8px;
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+    }
+
 }
